@@ -35,7 +35,6 @@ EOF
 makefile root:root 0644 "${tmp}/etc/apk/world" <<"EOF"
 alpine-base
 bash
-cdrkit
 cryptsetup
 dmidecode
 doas
@@ -53,6 +52,7 @@ setup-keymap
 shellcheck
 util-linux
 vim
+xorriso
 xz
 yq-go
 EOF
