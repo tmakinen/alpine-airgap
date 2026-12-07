@@ -1,4 +1,4 @@
-ALPINE_TAG := 3.24
+ALPINE_TAG := 3.25
 
 all: alpine-airgap-$(ALPINE_TAG)-x86_64.iso
 
