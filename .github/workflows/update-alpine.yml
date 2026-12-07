@@ -70,7 +70,7 @@ jobs:
           persist-credentials: true
       - name: Update Makefile
         run: |
-          sed -i -e "s/^\(ALPINE_VER[ ]*:=[ ]*\).*/\1${ALPINE_LATEST}/" Makefile 
+          sed -i -e "s/^\(ALPINE_TAG[ ]*:=[ ]*\).*/\1${ALPINE_LATEST}/" Makefile 
         env:
           ALPINE_LATEST: ${{ needs.check-versions.outputs.ALPINE_LATEST }}
       - name: Commit changes and create pull request
