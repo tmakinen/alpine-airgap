@@ -12,7 +12,7 @@ profile_airgap() {
     arch="x86_64"
 
     apkrepos="main community"
-    apks="${apks} bash cryptsetup dmidecode font-terminus git gnupg gpm jq kbd-bkeymaps make shellcheck util-linux vim xorriso xz yq-go"
+    apks="${apks} bash cryptsetup dmidecode font-terminus git gnupg gpm jq kbd-bkeymaps make shellcheck tpm2-tools tpm2-tss-tcti-device util-linux vim xorriso xz yq-go"
     apkovl="genapkovl-airgap.sh"
 
     hostname="airgap"

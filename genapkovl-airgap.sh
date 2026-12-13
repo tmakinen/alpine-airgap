@@ -50,6 +50,8 @@ openssh-client
 openssl
 setup-keymap
 shellcheck
+tpm2-tools
+tpm2-tss-tcti-device
 util-linux
 vim
 xorriso
@@ -90,6 +92,9 @@ rc_add loadkmap boot
 cp -a "${ROOTFS}/etc/inittab" "${tmp}/etc/inittab"
 sed -i -e 's/^tty1:.*$/tty1::respawn:\/sbin\/agetty --autologin airgap tty1 linux/' "${tmp}/etc/inittab"
 sed -i -e 's/^tty\([2-9]\):/#tty\1:/' "${tmp}/etc/inittab"
+
+cp -a "${ROOTFS}/etc/mdev.conf" "${tmp}/etc/mdev.conf"
+sed -i '/^# fallback /i # tpm devices\ntpm[0-9]*\troot:airgap 660\ntpmrm[0-9]*\troot:airgap 660\n' "${tmp}/etc/mdev.conf"
 
 for f in passwd group shadow ; do
     cp -a "${ROOTFS}/etc/${f}" "${tmp}/etc/${f}"
