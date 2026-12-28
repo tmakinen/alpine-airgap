@@ -104,6 +104,16 @@ echo "airgap:x:1000:1000:Airgap User:/workspace:/bin/bash" >> "${tmp}/etc/passwd
 echo "airgap:::0:::::" >> "${tmp}/etc/shadow"
 sed -i -e 's/^cdrom:.*:$/\0airgap/' "${tmp}/etc/group"
 
+makefile root:root 0644 "${tmp}/etc/profile.d/timezone.sh" <<"EOF"
+export TZ="UTC"
+EOF
+
+makefile root:root 0644 "${tmp}/etc/profile.d/prompt.sh" <<"EOF"
+if [ "$(id -u)" != "0" ]; then
+    export PS1='[\D{%Y-%m-%dT%H:%M:%SZ}] \h:\w\$ '
+fi
+EOF
+
 makefile root:root 0644 "${tmp}/etc/fstab" <<"EOF"
 /dev/cdrom     /media/cdrom   iso9660   noauto,user,ro,uid=1000,gid=1000   0 0
 /dev/usbdisk   /media/usb     vfat      noauto,user,rw,uid=1000,gid=1000   0 0
