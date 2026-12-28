@@ -7,6 +7,7 @@ if [ $# -ne 1 ]; then
     exit 1
 fi
 ALPINE_TAG="$1"
+GIT_REV="$(git describe --always --dirty --long --tags)"
 
 cd "$(dirname "$0")"
 
@@ -17,4 +18,4 @@ podman build -t "alpine-airgap-builder:${ALPINE_TAG}" \
     --build-arg "ALPINE_TAG=${ALPINE_TAG}" .
 podman run -v "${tmpdir}:/build:Z" --rm "alpine-airgap-builder:${ALPINE_TAG}"
 
-cp "${tmpdir}/alpine-airgap-${ALPINE_TAG}-x86_64.iso" .
+cp "${tmpdir}/alpine-airgap-${ALPINE_TAG}-x86_64.iso" "alpine-airgap-${GIT_REV}-x86_64.iso"
