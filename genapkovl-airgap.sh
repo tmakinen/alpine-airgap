@@ -76,6 +76,7 @@ rc_add sysctl boot
 rc_add urandom boot
 
 rc_add gpm default
+rc_add local default
 
 rc_add killprocs shutdown
 rc_add mount-ro shutdown
@@ -117,6 +118,25 @@ EOF
 makefile root:root 0644 "${tmp}/etc/fstab" <<"EOF"
 /dev/cdrom     /media/cdrom   iso9660   noauto,user,ro,uid=1000,gid=1000   0 0
 /dev/usbdisk   /media/usb     vfat      noauto,user,rw,uid=1000,gid=1000   0 0
+EOF
+
+mkdir -p "${tmp}/etc/local.d"
+makefile root:root 0755 "${tmp}/etc/local.d/unmount-cdrom.start" <<"EOF"
+#!/bin/sh
+
+set -eu
+
+if mountpoint -q /.modloop ; then
+    LOOP_DEV="$(findmnt -o SOURCE -n /.modloop)"
+    MODLOOP_SRC="$(cat "/sys/block/${LOOP_DEV#/dev/}/loop/backing_file")"
+    if [ -f "$MODLOOP_SRC" ]; then
+        BOOT_MNT="$(findmnt -o SOURCE -n -T "$MODLOOP_SRC")"
+        cp -a "$MODLOOP_SRC" /lib/modloop.img
+        umount /.modloop
+        mount -o loop,ro /lib/modloop.img /.modloop
+        umount "$BOOT_MNT"
+    fi
+fi
 EOF
 
 mkdir -p "${tmp}/etc/doas.d" "${tmp}/etc/profile.d"
