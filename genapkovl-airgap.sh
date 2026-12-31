@@ -202,6 +202,12 @@ stop() {
 EOF
 rc_add encrypted-workspace boot
 
+makefile root:root 0644 "${tmp}/etc/gitconfig" <<"EOF"
+[user]
+	email = sysadm+airgap@foo.sh
+	name = Airgap User
+EOF
+
 makefile root:root 0644 "${tmp}/etc/motd" <<"EOF"
 
 # ALPINE LINUX - VOLATILE WORKSTATION
